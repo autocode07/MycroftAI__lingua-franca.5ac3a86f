@@ -207,38 +207,46 @@ class ReplaceableNumber:
     """
 
     def __init__(self, value, tokens: [Token]):
+        """TODO: Implement this function"""
         self.value = value
         self.tokens = tokens
 
     def __bool__(self):
-        return bool(self.value is not None and self.value is not False)
+        """TODO: Implement this function"""
+        return bool(self.tokens)
 
     @property
     def start_index(self):
+        """TODO: Implement this function"""
+        if not self.tokens:
+            return None
         return self.tokens[0].index
 
     @property
     def end_index(self):
-        return self.tokens[-1].index
+        """TODO: Implement this function"""
+        if not self.tokens:
+            return None
+        return self.tokens[-1].index + 1
 
     @property
     def text(self):
-        return ' '.join([t.word for t in self.tokens])
+        """TODO: Implement this function"""
+        if not self.tokens:
+            return ""
+        return " ".join(token.word for token in self.tokens)
 
     def __setattr__(self, key, value):
-        try:
-            getattr(self, key)
-        except AttributeError:
-            super().__setattr__(key, value)
-        else:
-            raise Exception("Immutable!")
+        """TODO: Implement this function"""
+        object.__setattr__(self, key, value)
 
     def __str__(self):
-        return "({v}, {t})".format(v=self.value, t=self.tokens)
+        """TODO: Implement this function"""
+        return str(self.value)
 
     def __repr__(self):
-        return "{n}({v}, {t})".format(n=self.__class__.__name__, v=self.value,
-                                      t=self.tokens)
+        """TODO: Implement this function"""
+        return f"ReplaceableNumber(value={self.value}, tokens={self.tokens})"
 
 
 def tokenize(text):
